@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -19,9 +20,9 @@
   "homepage": "https://github.com/3brazek234/AI-Agent#readme",
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
+    "@supabase/supabase-js": "^2.86.0",
     "dotenv": "^17.2.3",
     "got": "^14.6.5",
-    "lowdb": "^7.0.1",
     "ora": "^9.0.0",
     "terminal-image": "^4.1.0",
     "uuid": "^13.0.0",

@@ -1,16 +1,15 @@
-import { GoogleGenerativeAI } from "@google/generative-ai"; // التغيير هنا
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genai = new GoogleGenerativeAI(process.env.OPEN_AI_KEY);
+const genai = new GoogleGenerativeAI(process.env.OPEN_AI_KEY); 
 
-const runLLM = async (userMessages) => {
-  const model = genai.getGenerativeModel({ model: "gemini-2.0-flash" });
+export const runLLM = async (chatHistory) => {
+  const model = genai.getGenerativeModel({ model: "gemini-2.0-flash" }); 
+  const prompt = chatHistory.map(msg => `${msg.role}: ${msg.content}`).join('\n');
 
-
-
-  const result = await model.generateContent(userMessages);
+  const result = await model.generateContent(prompt);
   const response = await result.response;
   const text = response.text();
-   console.log(text);
+  
   return {
       choices: [{
           message: {
@@ -20,5 +19,3 @@ const runLLM = async (userMessages) => {
       }]
   };
 };
-
-export { runLLM };
