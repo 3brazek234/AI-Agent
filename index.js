@@ -12,15 +12,12 @@ const main = async () => {
   try {
     const saveSpinner = ora("Saving your message...").start();
     await insertMessage(userInput, "user");
-
     saveSpinner.succeed("Message saved!");
     const chatHistory = await getMessages();
-
-    const aiSpinner = ora("AI is thinking...").start(); 
+    const aiSpinner = ora("AI is thinking...").start();
     aiSpinner.color = "yellow";
     const aiResponseObj = await runLLM(chatHistory);
     const aiText = aiResponseObj.choices[0].message.content;
-
     console.log("--------------------------------");
     console.log("AI Response:", aiText);
     console.log("--------------------------------");

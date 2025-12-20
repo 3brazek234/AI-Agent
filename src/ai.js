@@ -29,8 +29,6 @@ export const runLLM = async (chatHistory) => {
   if (functionCalls && functionCalls.length > 0) {
     const call = functionCalls[0];
     const { name, args } = call;
-
-    // بنبحث عن الدالة في الملف المستورد functions
     if (functions[name]) {
       const functionResponse = await functions[name](args);
       

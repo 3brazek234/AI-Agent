@@ -20,8 +20,6 @@ export const toolsDefinition = [
   },
 ];
 
-// src/tools.js
-
 export const functions = {
   get_reddit_posts: async ({ subreddit }) => {
     try {
@@ -39,11 +37,6 @@ export const functions = {
         url: post.data.url,
         score: post.data.score,
       }));
-
-      // ❌ ده الغلط: بترجع مصفوفة مباشرة
-      // return posts; 
-
-      // ✅ ده الصح: لفها جوه Object
       return { posts: posts }; 
 
     } catch (error) {
