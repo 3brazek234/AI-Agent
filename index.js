@@ -1,4 +1,3 @@
-import "dotenv/config";
 import { getMessages, insertMessage } from "./src/db.js";
 import { runLLM } from "./src/ai.js";
 
