@@ -1,6 +1,6 @@
 import { getMessages, insertMessage } from "./src/db.js";
 import { runLLM } from "./src/ai.js";
-
+import ora from "ora"; // 1. استدعاء المكتبة
 const userInput = process.argv[2];
 
 if (!userInput) {
@@ -10,20 +10,21 @@ if (!userInput) {
 
 const main = async () => {
   try {
-    console.log("Saving user message...");
+    const saveSpinner = ora("Saving your message...").start();
     await insertMessage(userInput, "user");
 
-    console.log("Fetching chat history...");
+    saveSpinner.succeed("Message saved!");
     const chatHistory = await getMessages();
 
-    console.log("Sending to AI...");
+    const aiSpinner = ora("AI is thinking...").start(); 
+    aiSpinner.color = "yellow";
     const aiResponseObj = await runLLM(chatHistory);
     const aiText = aiResponseObj.choices[0].message.content;
 
     console.log("--------------------------------");
     console.log("AI Response:", aiText);
     console.log("--------------------------------");
-
+    aiSpinner.stop();
     await insertMessage(aiText, "model");
     console.log("AI response saved.");
   } catch (error) {
