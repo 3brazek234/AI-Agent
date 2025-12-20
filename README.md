@@ -1,4 +1,4 @@
-# 🤖 Smart AI Agent with Memory & Tools
+![ScreenRecording2025-12-20101433-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/452130ce-1335-4e65-8b5f-315d1533b527)# 🤖 Smart AI Agent with Memory & Tools
 
 ![Project Banner](https://img.shields.io/badge/Status-Active-success) ![Node.js](https://img.shields.io/badge/Node.js-20-green) ![Docker](https://img.shields.io/badge/Docker-Ready-blue) ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-orange) ![Gemini](https://img.shields.io/badge/AI-Gemini%201.5-purple)
 
@@ -28,7 +28,8 @@ A robust CLI-based AI Agent capable of **reasoning**, **remembering conversation
 
 ## 📸 Demo
 
-_(Place a GIF or Screenshot of your terminal here showing the agent fetching Reddit data)_
+![Uploading ScreenRecording2025-12-20101433-ezgif.com-video-to-gif-converter.gif…]()
+
 
 ---
 
